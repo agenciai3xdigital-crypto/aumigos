@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AUmigos — Painel</title>
+<style>
+  :root{--azul:#042C53;--azul3:#185FA5;--ouro:#BA7517;--verde:#1D9E75;--txt:#1d2733;--txt2:#5a6776;--linha:#e4e8ee;--fundo:#f6f8fb;--vermelho:#c0392b}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,sans-serif;color:var(--txt);background:var(--fundo);line-height:1.55}
+  .top{background:var(--azul);color:#fff;padding:16px 24px;display:flex;justify-content:space-between;align-items:center}
+  .top b{font-size:17px} .top .who{font-size:13px;color:#85B7EB}
+  .wrap{max-width:1000px;margin:24px auto;padding:0 20px}
+  .tabs{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+  .tab{padding:9px 16px;border:1px solid var(--linha);background:#fff;border-radius:9px;cursor:pointer;font-size:14px;font-weight:600;color:var(--txt2)}
+  .tab.on{background:var(--azul);color:#fff;border-color:var(--azul)}
+  .card{background:#fff;border:1px solid var(--linha);border-radius:14px;padding:18px;margin-bottom:14px}
+  label{font-size:13px;font-weight:600;display:block;margin:0 0 4px}
+  input,select,textarea{width:100%;border:1px solid #cfd6df;border-radius:8px;padding:9px 11px;font-family:inherit;font-size:14px;margin-bottom:10px;background:#fff;color:var(--txt)}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--azul3);box-shadow:0 0 0 3px rgba(24,95,165,.12)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  .btn{border:none;border-radius:8px;padding:10px 16px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit}
+  .btn.p{background:var(--ouro);color:#fff} .btn.b{background:var(--azul3);color:#fff}
+  .btn.g{background:#fff;border:1px solid #cfd6df;color:var(--txt)} .btn.d{background:#fff;border:1px solid #e7b3ac;color:var(--vermelho)}
+  .item{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--linha);border-radius:11px;margin-bottom:9px;background:#fff}
+  .item .emoji{font-size:28px} .item .nm{font-weight:600} .item .meta{font-size:12px;color:var(--txt2)}
+  .item .acts{margin-left:auto;display:flex;gap:7px}
+  .vaxtag{font-size:11px;background:#E1F5EE;color:#085041;padding:2px 8px;border-radius:20px;font-weight:600}
+  .hide{display:none}
+  .login{max-width:380px;margin:80px auto;text-align:center}
+  .login .card{padding:28px}
+  .pct{font-size:12px;color:var(--txt2);margin-top:-4px;margin-bottom:10px}
+  h3{font-size:16px;margin-bottom:12px} h4{font-size:14px;color:var(--txt2);margin:14px 0 8px}
+  .insc{font-size:13px;padding:11px;border-bottom:1px solid var(--linha)}
+  .insc b{font-weight:600} .insc .tp{font-size:11px;background:#eef3fb;color:var(--azul3);padding:2px 8px;border-radius:20px;font-weight:600}
+  .msg{font-size:13px;color:var(--verde);margin-top:8px;min-height:18px}
+</style>
+</head>
+<body>
+
+<div id="loginView" class="login">
+  <div class="card">
+    <div style="font-size:40px;margin-bottom:8px">🐾</div>
+    <h3>Painel AUmigos</h3>
+    <p style="font-size:13px;color:var(--txt2);margin-bottom:18px">Entre com o e-mail e senha cadastrados</p>
+    <input id="email" placeholder="seu@email.com" />
+    <input id="senha" type="password" placeholder="senha" />
+    <button class="btn p" style="width:100%" onclick="entrar()">Entrar</button>
+    <p class="msg" id="loginMsg" style="color:var(--vermelho)"></p>
+  </div>
+</div>
+
+<div id="appView" class="hide">
+  <div class="top"><b>🐾 Painel AUmigos do Pai Eterno</b><span class="who" id="who"></span></div>
+  <div class="wrap">
+    <div class="tabs">
+      <div class="tab on" data-t="animais" onclick="aba('animais')">Animais</div>
+      <div class="tab" data-t="fases" onclick="aba('fases')">Fases</div>
+      <div class="tab" data-t="inscricoes" onclick="aba('inscricoes')">Inscrições</div>
+      <div style="margin-left:auto"><button class="btn g" onclick="sair()">Sair</button></div>
+    </div>
+
+    <div id="tab-animais">
+      <div class="card">
+        <h3 id="formTitulo">Adicionar animal</h3>
+        <input type="hidden" id="an-id" />
+        <div class="row">
+          <div><label>Nome</label><input id="an-nome" /></div>
+          <div><label>Foto (link da imagem)</label><input id="an-foto" placeholder="https://…" /></div>
+        </div>
+        <div class="row3">
+          <div><label>Espécie</label><select id="an-especie"><option value="cao">Cão</option><option value="gato">Gato</option></select></div>
+          <div><label>Sexo</label><select id="an-sexo"><option value="macho">Macho</option><option value="femea">Fêmea</option></select></div>
+          <div><label>Idade</label><input id="an-idade" placeholder="~2 anos" /></div>
+        </div>
+        <label>Descrição</label><input id="an-desc" placeholder="Dócil, bom com crianças" />
+        <div class="row3">
+          <div><label>Meta mensal (R$)</label><input id="an-meta" type="number" value="300" /></div>
+          <div><label>Arrecadado (R$)</label><input id="an-arr" type="number" value="0" /></div>
+          <div><label>Padrinhos</label><input id="an-pad" type="number" value="0" /></div>
+        </div>
+        <div class="row">
+          <div><label>Vacinado?</label><select id="an-vax"><option value="true">Sim</option><option value="false">Não</option></select></div>
+          <div><label>Aparece no site?</label><select id="an-disp"><option value="true">Sim</option><option value="false">Não</option></select></div>
+        </div>
+        <button class="btn p" onclick="salvarAnimal()">Salvar animal</button>
+        <button class="btn g hide" id="cancelar" onclick="limparForm()">Cancelar edição</button>
+        <p class="msg" id="anMsg"></p>
+      </div>
+      <h4>Animais cadastrados</h4>
+      <div id="listaAnimais"></div>
+    </div>
+
+    <div id="tab-fases" class="hide">
+      <p style="font-size:13px;color:var(--txt2);margin-bottom:14px">Ajuste o progresso, o status e as tarefas de cada fase. Só uma fase deve ficar "em andamento" por vez.</p>
+      <div id="listaFases"></div>
+    </div>
+
+    <div id="tab-inscricoes" class="hide">
+      <h4>Quem se inscreveu (adoção, apadrinhamento, doação)</h4>
+      <div class="card" id="listaInscricoes"></div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  // ====== CONFIGURAÇÃO — cole aqui as MESMAS 2 chaves do index.html ======
+  const SUPABASE_URL = "https://ipghzajgsfjlaldfijpy.supabase.co";
+  const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlwZ2h6YWpnc2ZqbGFsZGZpanB5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI0Njg5OTIsImV4cCI6MjA5ODA0NDk5Mn0.3yTeIAxxE7yXmDzJvlQjCklCA75cv7dj6g7uWtP1C7w";
+  // =======================================================================
+
+  const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  async function init(){
+    const { data:{ session } } = await sb.auth.getSession();
+    if(session){ mostrarApp(session.user.email); } else { document.getElementById("loginView").classList.remove("hide"); }
+  }
+  async function entrar(){
+    const email=document.getElementById("email").value, password=document.getElementById("senha").value;
+    const { data, error } = await sb.auth.signInWithPassword({ email, password });
+    if(error){ document.getElementById("loginMsg").textContent="E-mail ou senha incorretos."; return; }
+    mostrarApp(data.user.email);
+  }
+  async function sair(){ await sb.auth.signOut(); location.reload(); }
+  function mostrarApp(email){
+    document.getElementById("loginView").classList.add("hide");
+    document.getElementById("appView").classList.remove("hide");
+    document.getElementById("who").textContent = email;
+    carregarAnimais(); carregarFases(); carregarInscricoes();
+  }
+  function aba(t){
+    document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x.dataset.t===t));
+    ["animais","fases","inscricoes"].forEach(x=>document.getElementById("tab-"+x).classList.toggle("hide",x!==t));
+  }
+
+  // ---------- ANIMAIS ----------
+  async function carregarAnimais(){
+    const { data } = await sb.from("animais").select("*").order("criado_em");
+    document.getElementById("listaAnimais").innerHTML = (data||[]).map(a=>`
+      <div class="item">
+        <span class="emoji">${a.especie==='gato'?'🐈':'🐕'}</span>
+        <div><div class="nm">${a.nome} ${a.vacinado?'<span class="vaxtag">✓ vacinado</span>':''} ${!a.disponivel?'<span class="vaxtag" style="background:#f1efe8;color:#5f5e5a">oculto</span>':''}</div>
+          <div class="meta">R$${a.arrecadado} de R$${a.meta_mensal} · ${a.padrinhos} padrinhos</div></div>
+        <div class="acts"><button class="btn b" onclick='editarAnimal(${JSON.stringify(a)})'>Editar</button>
+          <button class="btn d" onclick="removerAnimal(${a.id})">Remover</button></div>
+      </div>`).join("") || '<p class="meta">Nenhum animal ainda.</p>';
+  }
+  function val(id){ return document.getElementById(id).value; }
+  async function salvarAnimal(){
+    const id=val("an-id");
+    const obj={ nome:val("an-nome"), foto_url:val("an-foto")||null, especie:val("an-especie"), sexo:val("an-sexo"),
+      idade:val("an-idade"), descricao:val("an-desc"), meta_mensal:+val("an-meta"), arrecadado:+val("an-arr"),
+      padrinhos:+val("an-pad"), vacinado:val("an-vax")==="true", disponivel:val("an-disp")==="true" };
+    if(!obj.nome){ document.getElementById("anMsg").style.color="#c0392b"; document.getElementById("anMsg").textContent="Informe o nome."; return; }
+    let res; if(id){ res=await sb.from("animais").update(obj).eq("id",id); } else { res=await sb.from("animais").insert(obj); }
+    if(res.error){ document.getElementById("anMsg").style.color="#c0392b"; document.getElementById("anMsg").textContent="Erro ao salvar: "+res.error.message; return; }
+    document.getElementById("anMsg").style.color="#1D9E75"; document.getElementById("anMsg").textContent="Salvo!";
+    limparForm(); carregarAnimais();
+  }
+  function editarAnimal(a){
+    document.getElementById("formTitulo").textContent="Editar "+a.nome;
+    document.getElementById("an-id").value=a.id; document.getElementById("an-nome").value=a.nome;
+    document.getElementById("an-foto").value=a.foto_url||""; document.getElementById("an-especie").value=a.especie;
+    document.getElementById("an-sexo").value=a.sexo||"macho"; document.getElementById("an-idade").value=a.idade||"";
+    document.getElementById("an-desc").value=a.descricao||""; document.getElementById("an-meta").value=a.meta_mensal;
+    document.getElementById("an-arr").value=a.arrecadado; document.getElementById("an-pad").value=a.padrinhos;
+    document.getElementById("an-vax").value=String(a.vacinado); document.getElementById("an-disp").value=String(a.disponivel);
+    document.getElementById("cancelar").classList.remove("hide");
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+  function limparForm(){
+    ["an-id","an-nome","an-foto","an-idade","an-desc"].forEach(i=>document.getElementById(i).value="");
+    document.getElementById("an-meta").value=300; document.getElementById("an-arr").value=0; document.getElementById("an-pad").value=0;
+    document.getElementById("formTitulo").textContent="Adicionar animal"; document.getElementById("cancelar").classList.add("hide");
+  }
+  async function removerAnimal(id){ if(!confirm("Remover este animal?"))return; await sb.from("animais").delete().eq("id",id); carregarAnimais(); }
+
+  // ---------- FASES ----------
+  async function carregarFases(){
+    const { data:fases } = await sb.from("fases").select("*").order("ordem");
+    const { data:tarefas } = await sb.from("tarefas").select("*").order("ordem");
+    document.getElementById("listaFases").innerHTML = (fases||[]).map(f=>{
+      const ts=(tarefas||[]).filter(t=>t.fase_id===f.id);
+      return `<div class="card">
+        <h3>${f.rotulo} — ${f.titulo}</h3>
+        <div class="row3">
+          <div><label>Progresso (%)</label><input type="number" min="0" max="100" id="f-prog-${f.id}" value="${f.progresso}"></div>
+          <div><label>Status</label><select id="f-stat-${f.id}">
+            <option value="andamento" ${f.status==='andamento'?'selected':''}>Em andamento</option>
+            <option value="bloqueada" ${f.status==='bloqueada'?'selected':''}>Bloqueada</option>
+            <option value="concluida" ${f.status==='concluida'?'selected':''}>Concluída</option></select></div>
+          <div style="display:flex;align-items:flex-end"><button class="btn p" style="width:100%" onclick="salvarFase(${f.id})">Salvar fase</button></div>
+        </div>
+        <h4>Tarefas desta fase</h4>
+        ${ts.map(t=>`<div class="row3" style="grid-template-columns:1fr 1fr 90px;align-items:end">
+          <div><label>Tarefa</label><input id="t-tit-${t.id}" value="${t.titulo}"></div>
+          <div><label>Valor mostrado</label><input id="t-val-${t.id}" value="${t.valor||''}"></div>
+          <div><label>Feita?</label><select id="t-done-${t.id}"><option value="false" ${!t.concluida?'selected':''}>Não</option><option value="true" ${t.concluida?'selected':''}>Sim</option></select></div>
+        </div>`).join("")}
+        ${ts.length?`<button class="btn b" onclick="salvarTarefas([${ts.map(t=>t.id).join(",")}])">Salvar tarefas</button>`:''}
+      </div>`;
+    }).join("");
+  }
+  async function salvarFase(id){
+    await sb.from("fases").update({ progresso:+document.getElementById("f-prog-"+id).value, status:document.getElementById("f-stat-"+id).value }).eq("id",id);
+    carregarFases();
+  }
+  async function salvarTarefas(ids){
+    for(const id of ids){
+      await sb.from("tarefas").update({ titulo:document.getElementById("t-tit-"+id).value, valor:document.getElementById("t-val-"+id).value, concluida:document.getElementById("t-done-"+id).value==="true" }).eq("id",id);
+    }
+    alert("Tarefas salvas."); carregarFases();
+  }
+
+  // ---------- INSCRIÇÕES ----------
+  async function carregarInscricoes(){
+    const { data } = await sb.from("inscricoes").select("*").order("criada_em",{ascending:false});
+    const nomes={adocao:"Adoção",apadrinhamento:"Apadrinhamento",doacao:"Doação"};
+    document.getElementById("listaInscricoes").innerHTML = (data||[]).map(i=>`
+      <div class="insc"><span class="tp">${nomes[i.tipo]||i.tipo}</span>
+        <b> ${i.nome||i.contato||''}</b> ${i.contato&&i.nome?'· '+i.contato:''}
+        ${i.animal?'· '+i.animal:''} ${i.valor?'· R$'+i.valor+(i.frequencia==='mensal'?'/mês':''):''}
+        ${i.observacao?'· '+i.observacao:''}
+        <div style="font-size:11px;color:#8b96a3">${new Date(i.criada_em).toLocaleString("pt-BR")}</div></div>`).join("") || '<p class="meta">Nenhuma inscrição ainda.</p>';
+  }
+
+  init();
+</script>
+</body>
+</html>

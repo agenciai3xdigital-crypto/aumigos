@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AUmigos do Pai Eterno — uma corrente de amor</title>
+<style>
+  :root{
+    --azul:#042C53; --azul2:#0C447C; --azul3:#185FA5; --azulclaro:#B5D4F4;
+    --ouro:#BA7517; --ouro2:#854F0B; --ouroclaro:#FAC775;
+    --verde:#1D9E75; --verdebg:#E1F5EE; --verdetxt:#085041;
+    --txt:#1d2733; --txt2:#5a6776; --linha:#e4e8ee; --branco:#fff; --fundo:#f6f8fb;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--txt);background:var(--fundo);line-height:1.6}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  .voice{font-family:Georgia,"Times New Roman",serif}
+
+  .hero{background:var(--azul);color:#E6F1FB;border-radius:0 0 28px 28px;padding:54px 0 46px;position:relative;overflow:hidden}
+  .hero .paw{position:absolute;right:-40px;top:-40px;font-size:300px;color:rgba(250,199,117,.06);transform:rotate(-18deg);line-height:1}
+  .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ouroclaro);margin-bottom:14px}
+  h1{font-size:42px;line-height:1.1;color:#fff;margin-bottom:16px;font-weight:600}
+  .lead{font-size:17px;color:var(--azulclaro);max-width:560px;margin-bottom:28px}
+  .hstats{display:flex;gap:34px;flex-wrap:wrap}
+  .hstats .n{font-size:30px;font-weight:600;color:var(--ouroclaro)}
+  .hstats .l{font-size:12px;color:#85B7EB}
+
+  section{padding:46px 0}
+  .kicker{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--azul3);margin-bottom:6px}
+  h2{font-size:26px;font-weight:600;margin-bottom:8px}
+  .sub{font-size:15px;color:var(--txt2);max-width:620px;margin-bottom:26px}
+
+  /* fases */
+  .track{position:relative;padding-left:34px}
+  .track::before{content:"";position:absolute;left:13px;top:10px;bottom:30px;width:2px;background:var(--linha)}
+  .phase{position:relative;margin-bottom:18px}
+  .node{position:absolute;left:-34px;top:20px;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;z-index:2}
+  .node.active{background:var(--ouro);color:#fff}
+  .node.locked{background:#fff;border:2px solid var(--linha);color:#aab4c0}
+  .pcard{border-radius:16px;padding:22px 24px}
+  .pcard.active{background:var(--azul)}
+  .pcard.locked{background:#eef1f6;border:1px solid var(--linha)}
+  .prow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .plabel{font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+  .active .plabel{color:var(--ouroclaro)} .locked .plabel{color:#aab4c0}
+  .ptitle{font-size:19px;font-weight:600;margin-top:3px}
+  .active .ptitle{color:#fff} .locked .ptitle{color:var(--txt2)}
+  .pill{font-size:11px;font-weight:600;padding:5px 12px;border-radius:20px;white-space:nowrap}
+  .pill.now{background:var(--ouroclaro);color:#633806} .pill.lock{background:#e2e7ee;color:#8b96a3}
+  .bar{height:9px;background:rgba(255,255,255,.14);border-radius:20px;overflow:hidden;margin:16px 0 6px}
+  .bar.lite{background:#dde3ec}
+  .bar>i{display:block;height:100%;background:var(--verde);border-radius:20px}
+  .barl{font-size:12px;color:#85B7EB}
+  .tasks{margin-top:18px;display:grid;gap:9px}
+  .task{display:flex;align-items:center;gap:11px;background:rgba(255,255,255,.05);border-radius:11px;padding:11px 13px}
+  .task .ic{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:17px;flex:0 0 30px}
+  .ic.done{background:var(--verde);color:#fff} .ic.prog{background:rgba(250,199,117,.18);color:var(--ouroclaro)}
+  .task .tt{font-size:14px;color:#fff;font-weight:600} .task .ts{font-size:12px;color:#85B7EB}
+  .task .st{font-size:11.5px;font-weight:600;margin-left:auto} .st.done{color:#5DCAA5} .st.prog{color:var(--ouroclaro)}
+  .lbody{font-size:13.5px;color:#8b96a3;margin-top:10px}
+
+  /* animais */
+  .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+  .dog{background:#fff;border:1px solid var(--linha);border-radius:16px;overflow:hidden}
+  .dogphoto{aspect-ratio:4/3;background:#eef3fb;display:flex;align-items:center;justify-content:center;font-size:64px;background-size:cover;background-position:center}
+  .dogbody{padding:16px 18px}
+  .dogtop{display:flex;justify-content:space-between;align-items:center}
+  .dogtop strong{font-size:17px}
+  .vax{background:var(--verdebg);color:var(--verdetxt);font-size:11px;font-weight:600;padding:4px 10px;border-radius:20px}
+  .dogdesc{font-size:13px;color:var(--txt2);margin-top:4px}
+  .avset{display:flex;margin:14px 0 4px}
+  .av{width:27px;height:27px;border-radius:50%;border:2px solid #fff;margin-left:-7px;display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff;font-weight:600;background:var(--azul3)}
+  .av:first-child{margin-left:0}
+  .barw{height:8px;background:#eef1f6;border-radius:20px;overflow:hidden;margin-top:8px}
+  .barw>i{display:block;height:100%;background:var(--verde);border-radius:20px}
+  .moneyl{font-size:12px;color:var(--txt2);margin:7px 0 13px}
+  .btns2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .btn{height:44px;border:none;border-radius:9px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit}
+  .btn.gold{background:var(--ouro);color:#fff} .btn.gold:hover{background:var(--ouro2)}
+  .btn.blue{background:var(--azul3);color:#fff} .btn.blue:hover{background:var(--azul2)}
+
+  /* formulários */
+  .twocol{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+  .fcard{background:#fff;border:1px solid var(--linha);border-radius:16px;padding:20px}
+  label{font-size:13px;font-weight:600;display:block;margin:0 0 5px}
+  input,select{width:100%;height:42px;border:1px solid #cfd6df;border-radius:9px;padding:0 12px;font-family:inherit;font-size:14px;margin-bottom:12px;background:#fff;color:var(--txt)}
+  input:focus,select:focus{outline:none;border-color:var(--azul3);box-shadow:0 0 0 3px rgba(24,95,165,.12)}
+  .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+  .tier{border:1px solid #cfd6df;border-radius:11px;padding:14px 8px;text-align:center;cursor:pointer}
+  .tier.on{border:2px solid var(--ouro);background:#FAEEDA}
+  .tier .t{font-size:13px;font-weight:600} .tier .p{font-size:20px;font-weight:600;color:var(--ouro2);margin:3px 0} .tier .d{font-size:11px;color:var(--txt2)}
+  .toast{margin-top:12px;background:var(--verdebg);color:var(--verdetxt);border-radius:10px;padding:12px 14px;font-size:13.5px;display:none}
+
+  footer{background:var(--azul);color:#85B7EB;text-align:center;padding:30px 0;font-size:13px;margin-top:30px}
+  .loading{text-align:center;color:var(--txt2);padding:30px;font-size:14px}
+  @media(max-width:680px){.twocol{grid-template-columns:1fr}h1{font-size:32px}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap" style="position:relative">
+    <span class="paw">🐾</span>
+    <p class="eyebrow">Santuário Basílica do Divino Pai Eterno · Trindade-GO</p>
+    <h1 class="voice">AUmigos do Pai Eterno</h1>
+    <p class="lead">Uma corrente de amor pelos cães e gatos em situação de rua no entorno do Santuário. Cuidar de quem não tem voz também é um ato de fé.</p>
+    <div class="hstats" id="hstats">
+      <div><div class="n">4,5 mi</div><div class="l">romeiros na cidade</div></div>
+      <div><div class="n">+120</div><div class="l">animais já assistidos</div></div>
+      <div><div class="n">—</div><div class="l">esperando um guardião</div></div>
+    </div>
+  </div>
+</header>
+
+<section class="wrap">
+  <p class="kicker">A jornada do projeto</p>
+  <h2>Uma fase de cada vez</h2>
+  <p class="sub">O AUmigos avança por etapas. Cada fase só abre quando a anterior cumpre suas metas — e cada apoio acelera a próxima.</p>
+  <div class="track" id="fases"><div class="loading">Carregando as fases…</div></div>
+</section>
+
+<section class="wrap">
+  <p class="kicker">Galeria · animais vacinados</p>
+  <h2>Eles estão prontos para um lar</h2>
+  <p class="sub">Todos avaliados pela equipe veterinária. Adote como guardião ou apadrinhe com a comunidade.</p>
+  <div class="grid" id="animais"><div class="loading">Carregando os animais…</div></div>
+</section>
+
+<section class="wrap">
+  <div class="twocol">
+    <div>
+      <p class="kicker">Quero adotar</p>
+      <h2>Seja um guardião</h2>
+      <p class="sub">A equipe entra em contato para a visita e a entrega responsável.</p>
+      <div class="fcard">
+        <label>Seu nome</label><input id="ad-nome" placeholder="Como podemos te chamar" />
+        <label>WhatsApp</label><input id="ad-tel" placeholder="(62) 90000-0000" />
+        <label>Qual animal te tocou?</label><select id="ad-pet"><option>Sem preferência</option></select>
+        <label>Onde ele vai morar?</label>
+        <select id="ad-casa"><option>Casa com quintal</option><option>Casa sem quintal</option><option>Apartamento</option></select>
+        <button class="btn gold" style="width:100%" onclick="enviarAdocao()">Quero ser guardião</button>
+        <div class="toast" id="ad-toast">Recebido. A equipe AUmigos vai te chamar no WhatsApp.</div>
+      </div>
+    </div>
+    <div>
+      <p class="kicker">Quero apadrinhar</p>
+      <h2>Entre na roda</h2>
+      <p class="sub">Escolha o valor e a frequência. Você acompanha as novidades do afilhado.</p>
+      <div class="fcard">
+        <label>Valor do apadrinhamento</label>
+        <div class="tiers" id="tiers">
+          <div class="tier on" data-val="30"><div class="t">Vasilha</div><div class="p">R$30</div><div class="d">ração / mês</div></div>
+          <div class="tier" data-val="60"><div class="t">Coleira</div><div class="p">R$60</div><div class="d">ração + vacina</div></div>
+          <div class="tier" data-val="120"><div class="t">Guarda</div><div class="p">R$120</div><div class="d">cuidado integral</div></div>
+        </div>
+        <label>Animal (opcional)</label><select id="sp-pet"><option>Onde mais precisar</option></select>
+        <label>Frequência</label><select id="sp-freq"><option value="mensal">Todo mês (recorrente)</option><option value="unica">Uma vez</option></select>
+        <label>Seu e-mail</label><input id="sp-mail" placeholder="nome@email.com" />
+        <button class="btn blue" style="width:100%" onclick="enviarApadrinhamento()">Apadrinhar por <span id="sp-amount">R$30/mês</span></button>
+        <div class="toast" id="sp-toast">Bem-vindo à roda. Você acabou de cuidar de quem precisa.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">AUmigos do Pai Eterno · Rede Pop Pet Center + Santuário do Divino Pai Eterno · Trindade-GO</div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  // ====== CONFIGURAÇÃO — cole aqui as suas 2 chaves do Supabase ======
+  const SUPABASE_URL  = "https://ipghzajgsfjlaldfijpy.supabase.co";
+  const SUPABASE_KEY  = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlwZ2h6YWpnc2ZqbGFsZGZpanB5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI0Njg5OTIsImV4cCI6MjA5ODA0NDk5Mn0.3yTeIAxxE7yXmDzJvlQjCklCA75cv7dj6g7uWtP1C7w";
+  // ===================================================================
+
+  const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  let valorSel = 30;
+
+  function brl(n){ return "R$" + Number(n||0).toLocaleString("pt-BR"); }
+  function iniciais(nome){ return (nome||"?").trim().slice(0,2).toUpperCase(); }
+
+  async function carregarFases(){
+    const { data: fases, error } = await sb.from("fases").select("*").order("ordem");
+    const { data: tarefas } = await sb.from("tarefas").select("*").order("ordem");
+    const box = document.getElementById("fases");
+    if(error || !fases){ box.innerHTML = '<div class="loading">Não foi possível carregar as fases.</div>'; return; }
+    box.innerHTML = fases.map(f=>{
+      const ativa = f.status === "andamento";
+      const ts = (tarefas||[]).filter(t=>t.fase_id===f.id);
+      const tasksHtml = ativa ? `<div class="tasks">${ts.map(t=>`
+        <div class="task"><span class="ic ${t.concluida?'done':'prog'}"><i>${t.concluida?'✓':'•'}</i></span>
+          <div><div class="tt">${t.titulo}</div><div class="ts">${t.detalhe||''}</div></div>
+          <span class="st ${t.concluida?'done':'prog'}">${t.valor||''}</span></div>`).join("")}</div>` : "";
+      return `<div class="phase">
+        <div class="node ${ativa?'active':'locked'}">${ativa?'🐾':'🔒'}</div>
+        <div class="pcard ${ativa?'active':'locked'}">
+          <div class="prow"><div><span class="plabel">${f.rotulo}</span><p class="ptitle">${f.titulo}</p></div>
+            <span class="pill ${ativa?'now':'lock'}">${ativa?'Em andamento':'Bloqueada'}</span></div>
+          ${ativa?`<div class="bar"><i style="width:${f.progresso}%"></i></div><p class="barl">${f.progresso}% concluído · entorno do Santuário</p>${tasksHtml}`
+                 :`<p class="lbody">${f.descricao||''}</p>`}
+        </div></div>`;
+    }).join("");
+  }
+
+  async function carregarAnimais(){
+    const { data, error } = await sb.from("animais").select("*").eq("disponivel", true).order("criado_em");
+    const box = document.getElementById("animais");
+    if(error || !data){ box.innerHTML = '<div class="loading">Não foi possível carregar os animais.</div>'; return; }
+    document.querySelector("#hstats div:last-child .n").textContent = data.length;
+    const selA = document.getElementById("ad-pet"), selS = document.getElementById("sp-pet");
+    box.innerHTML = data.map(a=>{
+      const pct = Math.min(100, Math.round((a.arrecadado/a.meta_mensal)*100));
+      const completa = pct >= 100;
+      const foto = a.foto_url ? `style="background-image:url('${a.foto_url}')"` : "";
+      const emoji = a.especie==="gato" ? "🐈" : "🐕";
+      selA.insertAdjacentHTML("beforeend", `<option>${a.nome}</option>`);
+      selS.insertAdjacentHTML("beforeend", `<option>${a.nome}</option>`);
+      const avs = Array.from({length:Math.min(3,a.padrinhos)}).map((_,i)=>`<span class="av">${['MJ','RC','AL'][i]}</span>`).join("")
+                + (a.padrinhos>3?`<span class="av" style="background:#b4b2a9">+${a.padrinhos-3}</span>`:"");
+      return `<div class="dog">
+        <div class="dogphoto" ${foto}>${a.foto_url?'':emoji}</div>
+        <div class="dogbody">
+          <div class="dogtop"><strong>${a.nome}</strong>${a.vacinado?'<span class="vax">✓ Vacinado</span>':''}</div>
+          <p class="dogdesc">${a.sexo==='femea'?'Fêmea':'Macho'} · ${a.idade||''} · ${a.descricao||''}</p>
+          <div class="avset">${avs||'<span class="dogdesc">Seja o primeiro padrinho</span>'}</div>
+          <div class="barw"><i style="width:${pct}%;${completa?'background:var(--ouro)':''}"></i></div>
+          <p class="moneyl">${completa?'✓ Roda completa — cuidado garantido este mês':`${brl(a.arrecadado)} de ${brl(a.meta_mensal)} do mês · ${a.padrinhos} padrinhos`}</p>
+          <div class="btns2"><button class="btn gold" onclick="irAdotar('${a.nome}')">Adotar</button>
+            <button class="btn blue" onclick="irApadrinhar('${a.nome}')">Apadrinhar</button></div>
+        </div></div>`;
+    }).join("");
+  }
+
+  function irAdotar(nome){ const s=document.getElementById("ad-pet"); [...s.options].forEach(o=>{if(o.text===nome)s.value=nome}); document.getElementById("ad-nome").scrollIntoView({behavior:"smooth",block:"center"}); }
+  function irApadrinhar(nome){ const s=document.getElementById("sp-pet"); [...s.options].forEach(o=>{if(o.text===nome)s.value=nome}); document.getElementById("sp-mail").scrollIntoView({behavior:"smooth",block:"center"}); }
+
+  document.querySelectorAll(".tier").forEach(t=>t.addEventListener("click",()=>{
+    document.querySelectorAll(".tier").forEach(x=>x.classList.remove("on"));
+    t.classList.add("on"); valorSel=+t.dataset.val; atualizarBotao();
+  }));
+  document.getElementById("sp-freq").addEventListener("change", atualizarBotao);
+  function atualizarBotao(){ const rec=document.getElementById("sp-freq").value==="mensal"; document.getElementById("sp-amount").textContent="R$"+valorSel+(rec?"/mês":""); }
+
+  async function enviarAdocao(){
+    const nome=document.getElementById("ad-nome").value, contato=document.getElementById("ad-tel").value;
+    if(!nome||!contato){ alert("Preencha nome e WhatsApp."); return; }
+    await sb.from("inscricoes").insert({ tipo:"adocao", nome, contato, animal:document.getElementById("ad-pet").value, observacao:document.getElementById("ad-casa").value });
+    document.getElementById("ad-toast").style.display="block";
+  }
+  async function enviarApadrinhamento(){
+    const mail=document.getElementById("sp-mail").value;
+    if(!mail){ alert("Informe seu e-mail."); return; }
+    await sb.from("inscricoes").insert({ tipo:"apadrinhamento", contato:mail, animal:document.getElementById("sp-pet").value, valor:valorSel, frequencia:document.getElementById("sp-freq").value });
+    document.getElementById("sp-toast").style.display="block";
+  }
+
+  carregarFases();
+  carregarAnimais();
+</script>
+</body>
+</html>
