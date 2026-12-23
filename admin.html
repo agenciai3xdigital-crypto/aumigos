@@ -218,11 +218,13 @@
   async function carregarInscricoes(){
     const { data } = await sb.from("inscricoes").select("*").order("criada_em",{ascending:false});
     const nomes={adocao:"Adoção",apadrinhamento:"Apadrinhamento",doacao:"Doação"};
+    // texto que vem do formulário público: sempre escapado antes de virar HTML
+    const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     document.getElementById("listaInscricoes").innerHTML = (data||[]).map(i=>`
-      <div class="insc"><span class="tp">${nomes[i.tipo]||i.tipo}</span>
-        <b> ${i.nome||i.contato||''}</b> ${i.contato&&i.nome?'· '+i.contato:''}
-        ${i.animal?'· '+i.animal:''} ${i.valor?'· R$'+i.valor+(i.frequencia==='mensal'?'/mês':''):''}
-        ${i.observacao?'· '+i.observacao:''}
+      <div class="insc"><span class="tp">${esc(nomes[i.tipo]||i.tipo)}</span>
+        <b> ${esc(i.nome||i.contato||'')}</b> ${i.contato&&i.nome?'· '+esc(i.contato):''}
+        ${i.animal?'· '+esc(i.animal):''} ${i.valor?'· R$'+esc(i.valor)+(i.frequencia==='mensal'?'/mês':''):''}
+        ${i.observacao?'· '+esc(i.observacao):''}
         <div style="font-size:11px;color:#8b96a3">${new Date(i.criada_em).toLocaleString("pt-BR")}</div></div>`).join("") || '<p class="meta">Nenhuma inscrição ainda.</p>';
   }
 
